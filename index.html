@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>چالش ورزش دبستان آفرینش</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#172033}
+.wrap{max-width:760px;margin:auto;padding:22px}.brand{font-size:14px;color:#63708a;margin-bottom:8px}
+h1{margin:0 0 8px;font-size:30px}.sub{color:#68748b;margin-bottom:20px}
+.card{background:white;border:1px solid #e4e9f2;border-radius:24px;padding:22px;box-shadow:0 8px 30px #17203310}
+input{width:100%;padding:14px;border:1px solid #d8deea;border-radius:14px;font-size:16px;margin:8px 0 14px}
+button{border:0;border-radius:14px;padding:14px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:#315efb;color:#fff;width:100%}.ghost{background:#eef2f8;color:#24304a}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.hidden{display:none}
+.badge{display:inline-block;background:#edf2ff;color:#315efb;padding:7px 11px;border-radius:999px;font-size:13px}
+.progress{height:8px;background:#e9edf4;border-radius:99px;overflow:hidden;margin:18px 0}.bar{height:100%;background:#315efb;width:0;transition:.3s}
+.move{text-align:center;padding:20px 8px}.move h2{font-size:30px;margin:12px 0}.timer{font-size:72px;font-weight:800;line-height:1;margin:20px 0}
+.hint{color:#68748b}.score{font-size:42px;font-weight:800;text-align:center;margin:15px}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:12px;border-bottom:1px solid #edf0f5;text-align:right}
+.rank{font-weight:800}.ok{color:#14804a}.small{font-size:12px;color:#788399;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">دبستان آفرینش • کلاس ورزش</div>
+  <h1>🏆 چالش ورزش آفرینش</h1>
+  <div class="sub">یک چالش کوتاه، پرتحرک و امتیازی برای کلاس ورزش</div>
+
+  <section id="start" class="card">
+    <span class="badge">نسخه آزمایشی آماده</span>
+    <h2>آماده‌ای؟</h2>
+    <p>نام یا کد خودت را وارد کن و چالش را شروع کن.</p>
+    <input id="name" placeholder="مثلاً سارا یا کد دانش‌آموز">
+    <button class="primary" id="startBtn">شروع چالش 🚀</button>
+    <div class="small">در نسخه آنلاین، رکوردها می‌توانند بین همه گوشی‌ها مشترک شوند.</div>
+  </section>
+
+  <section id="challenge" class="card hidden">
+    <div class="row"><span class="badge" id="stepLabel">حرکت ۱ از ۱۰</span><b id="player"></b></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="move">
+      <div class="hint">حرکت بعدی را طبق دستور معلم انجام بده</div>
+      <h2 id="moveName"></h2>
+      <div class="timer" id="timer">10</div>
+      <div class="hint" id="status">آماده شو...</div>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <div style="text-align:center"><span class="badge">چالش تمام شد 🎉</span>
+      <h2 id="resultName"></h2><div class="score" id="score"></div>
+      <p class="ok">رکوردت ثبت شد.</p>
+    </div>
+    <h3>🏅 جدول رکوردها</h3>
+    <table><thead><tr><th>رتبه</th><th>نام</th><th>امتیاز</th></tr></thead>
+    <tbody id="board"></tbody></table>
+    <button class="ghost" id="againBtn" style="width:100%;margin-top:16px">چالش دوباره</button>
+  </section>
+</div>
+<script>
+const moves=["پروانه","اسکات","زانو بلند","وال‌سیت","لانج","پلانک","پرش جفت","تعادل","کوه‌نورد","حرکت آزاد"];
+const demo=[["سارا",970],["آرین",940],["نازنین",910]];
+let i=0, score=0, name="", t=null;
+const $=id=>document.getElementById(id);
+function renderBoard(){
+ const rows=demo.concat([[name,score]]).sort((a,b)=>b[1]-a[1]);
+ $("board").innerHTML=rows.map((r,n)=>`<tr><td class="rank">${n+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+}
+function next(){
+ if(i>=moves.length){$("challenge").classList.add("hidden");$("result").classList.remove("hidden");$("resultName").textContent=name;score=1000; $("score").textContent=score+" امتیاز";renderBoard();return}
+ $("stepLabel").textContent=`حرکت ${i+1} از ${moves.length}`;
+ $("moveName").textContent=moves[i];
+ $("bar").style.width=((i)/moves.length*100)+"%";
+ let left=10;$("timer").textContent=left;$("status").textContent="شروع!";
+ clearInterval(t);t=setInterval(()=>{left--; $("timer").textContent=left;
+   if(left<=0){clearInterval(t);i++;setTimeout(next,500)}
+ },1000);
+}
+$("startBtn").onclick=()=>{name=$("name").value.trim()||"دانش‌آموز";i=0;score=0;$("start").classList.add("hidden");$("result").classList.add("hidden");$("challenge").classList.remove("hidden");$("player").textContent=name;next()};
+$("againBtn").onclick=()=>{ $("result").classList.add("hidden");$("start").classList.remove("hidden");$("name").value=name};
+</script>
+</body></html>
