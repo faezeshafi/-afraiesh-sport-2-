@@ -4,780 +4,942 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ورزش باهم 🌷</title>
+<title>چالش بادکنک | دبستان آفرینش</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-body {
-    font-family: 'Vazirmatn', sans-serif;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #fff8f1, #f8f4ff, #f1f9ff);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #4b4650;
-    overflow-x: hidden;
+body{
+  font-family:Tahoma,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    linear-gradient(180deg,#8ee7ff 0%,#c9f5ff 45%,#fff5cf 100%);
+  color:#263238;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
 }
 
-.container {
-    width: 92%;
-    max-width: 470px;
-    min-height: 650px;
-    background: rgba(255,255,255,0.92);
-    border-radius: 35px;
-    padding: 35px 25px;
-    box-shadow: 0 15px 45px rgba(100,90,120,0.12);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+/* پس زمینه */
+
+.sky{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
 }
 
-.screen {
-    display: none;
-    animation: fade .5s ease;
+.cloud{
+  position:absolute;
+  background:white;
+  width:100px;
+  height:35px;
+  border-radius:50px;
+  opacity:.8;
 }
 
-.screen.active {
-    display: block;
+.cloud:before,
+.cloud:after{
+  content:"";
+  position:absolute;
+  background:white;
+  border-radius:50%;
 }
 
-@keyframes fade {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.cloud:before{
+  width:45px;
+  height:45px;
+  left:15px;
+  top:-20px;
 }
 
-/* تزئینات */
-.decor {
-    position: absolute;
-    font-size: 20px;
-    opacity: .7;
+.cloud:after{
+  width:55px;
+  height:55px;
+  right:15px;
+  top:-27px;
 }
 
-.d1 { top: 20px; right: 20px; }
-.d2 { top: 65px; left: 25px; }
-.d3 { bottom: 30px; right: 25px; }
-.d4 { bottom: 80px; left: 20px; }
-
-h1 {
-    font-size: 27px;
-    margin-top: 40px;
-    color: #62566d;
-    line-height: 1.7;
+.cloud1{
+  top:9%;
+  left:-30px;
+  transform:scale(.8);
 }
 
-h2 {
-    font-size: 23px;
-    color: #62566d;
-    line-height: 1.7;
+.cloud2{
+  top:28%;
+  right:-35px;
+  transform:scale(1.1);
 }
 
-.subtitle {
-    margin-top: 12px;
-    color: #918796;
-    font-size: 15px;
-    line-height: 2;
+.cloud3{
+  top:65%;
+  left:-45px;
+  transform:scale(.65);
 }
 
-.emoji-big {
-    font-size: 65px;
-    margin: 25px 0 5px;
+/* بادکنک ها */
+
+.balloon{
+  position:absolute;
+  width:45px;
+  height:58px;
+  border-radius:50% 50% 45% 45%;
+  animation:float 5s ease-in-out infinite;
 }
 
-input {
-    width: 100%;
-    border: 2px solid #eee6f1;
-    background: #fff;
-    border-radius: 18px;
-    padding: 15px;
-    margin-top: 22px;
-    font-family: inherit;
-    font-size: 16px;
-    text-align: center;
-    outline: none;
-    transition: .3s;
+.balloon:after{
+  content:"";
+  position:absolute;
+  width:1px;
+  height:65px;
+  background:#777;
+  top:56px;
+  left:50%;
 }
 
-input:focus {
-    border-color: #cbb8d7;
-    box-shadow: 0 5px 15px rgba(160,130,180,.1);
+.b1{
+  background:#ff6b81;
+  left:7%;
+  bottom:-100px;
 }
 
-button {
-    border: none;
-    font-family: inherit;
-    cursor: pointer;
+.b2{
+  background:#ffd54f;
+  right:8%;
+  bottom:-120px;
+  animation-delay:1s;
 }
 
-.main-btn {
-    width: 100%;
-    margin-top: 17px;
-    padding: 15px;
-    border-radius: 18px;
-    background: #8d7a99;
-    color: white;
-    font-size: 16px;
-    font-weight: 700;
-    box-shadow: 0 8px 18px rgba(100,80,110,.18);
-    transition: .2s;
+.b3{
+  background:#7ed957;
+  left:22%;
+  bottom:-100px;
+  animation-delay:2s;
 }
 
-.main-btn:active {
-    transform: scale(.97);
+.b4{
+  background:#9b8cff;
+  right:25%;
+  bottom:-130px;
+  animation-delay:3s;
 }
 
-.error {
-    color: #c98282;
-    font-size: 13px;
-    margin-top: 10px;
-    display: none;
+@keyframes float{
+  0%{
+    transform:translateY(0) rotate(-5deg);
+  }
+
+  50%{
+    transform:translateY(-80px) rotate(5deg);
+  }
+
+  100%{
+    transform:translateY(-180px) rotate(-5deg);
+  }
 }
 
-/* countdown */
+/* ستاره */
 
-.countdown-number {
-    font-size: 100px;
-    font-weight: 800;
-    color: #8d7a99;
-    margin-top: 90px;
-    animation: pop .8s ease;
+.star{
+  position:absolute;
+  font-size:25px;
+  animation:twinkle 1.8s infinite alternate;
 }
 
-@keyframes pop {
-    0% { transform: scale(.5); opacity: 0; }
-    70% { transform: scale(1.15); }
-    100% { transform: scale(1); opacity: 1; }
+.s1{top:12%;left:20%}
+.s2{top:18%;right:22%}
+.s3{top:48%;left:8%}
+.s4{top:70%;right:10%}
+
+@keyframes twinkle{
+  from{
+    transform:scale(.7);
+    opacity:.5;
+  }
+  to{
+    transform:scale(1.2);
+    opacity:1;
+  }
 }
 
-/* exercise */
+/* کارت */
 
-.part {
-    display: inline-block;
-    background: #f1ebf5;
-    color: #796782;
-    padding: 7px 15px;
-    border-radius: 20px;
-    font-size: 13px;
-    margin-top: 20px;
+.container{
+  width:100%;
+  max-width:470px;
+  position:relative;
+  z-index:5;
 }
 
-.exercise-icon {
-    font-size: 55px;
-    margin: 20px 0 5px;
+.card{
+  background:rgba(255,255,255,.92);
+  border-radius:32px;
+  padding:28px 22px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  border:4px solid rgba(255,255,255,.8);
 }
 
-.exercise-name {
-    font-size: 24px;
-    font-weight: 800;
-    color: #62566d;
-    line-height: 1.7;
+.school{
+  font-size:15px;
+  font-weight:bold;
+  color:#ff6384;
+  margin-bottom:12px;
 }
 
-.exercise-detail {
-    font-size: 15px;
-    color: #8c828e;
-    margin-top: 5px;
+.logo{
+  font-size:65px;
+  margin-bottom:5px;
 }
 
-.timer {
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    margin: 25px auto;
-    border: 10px solid #eee6f1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: white;
-    box-shadow: 0 8px 25px rgba(100,80,110,.08);
+h1{
+  font-size:28px;
+  color:#ff6384;
+  margin-bottom:10px;
 }
 
-.timer span {
-    font-size: 55px;
-    font-weight: 800;
-    color: #806b8b;
+h2{
+  font-size:24px;
+  color:#536dfe;
+  margin-bottom:14px;
 }
 
-.status {
-    font-size: 17px;
-    font-weight: 700;
-    color: #887b8d;
-    min-height: 28px;
+p{
+  font-size:16px;
+  line-height:2;
+  margin-bottom:12px;
 }
 
-.progress-box {
-    margin-top: 20px;
+.small{
+  font-size:13px;
+  color:#777;
 }
 
-.progress-text {
-    font-size: 12px;
-    color: #a197a3;
-    margin-bottom: 7px;
+.highlight{
+  background:#fff4b8;
+  border-radius:20px;
+  padding:15px;
+  margin:15px 0;
 }
 
-.progress {
-    width: 100%;
-    height: 8px;
-    background: #eee9ef;
-    border-radius: 20px;
-    overflow: hidden;
+input{
+  width:100%;
+  border:3px solid #9be7ff;
+  border-radius:18px;
+  padding:15px;
+  font-size:17px;
+  text-align:center;
+  outline:none;
+  margin:12px 0;
 }
 
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #9c8ba5;
-    border-radius: 20px;
-    transition: width .4s linear;
+input:focus{
+  border-color:#ff8fab;
 }
 
-.stop-btn {
-    margin-top: 12px;
-    padding: 10px 20px;
-    border-radius: 15px;
-    background: #f1edf2;
-    color: #807486;
-    font-size: 13px;
+button{
+  width:100%;
+  border:none;
+  border-radius:18px;
+  padding:16px;
+  margin-top:10px;
+  font-size:18px;
+  font-weight:bold;
+  color:white;
+  background:linear-gradient(135deg,#ff7190,#ff9f43);
+  box-shadow:0 7px 15px rgba(255,105,135,.3);
+  cursor:pointer;
 }
 
-/* break */
-
-.break-icon {
-    font-size: 60px;
-    margin-top: 80px;
+button:active{
+  transform:scale(.97);
 }
 
-.break-time {
-    font-size: 65px;
-    font-weight: 800;
-    color: #8d7a99;
-    margin: 20px 0;
+.emoji{
+  font-size:50px;
+  margin-bottom:8px;
 }
 
-/* final */
-
-.final-icon {
-    font-size: 75px;
-    margin-top: 70px;
+.stage{
+  color:#ff6384;
+  font-weight:bold;
+  margin-bottom:5px;
 }
 
-.final-name {
-    color: #8d7a99;
-    font-weight: 800;
+.timer{
+  font-size:82px;
+  font-weight:bold;
+  color:#536dfe;
+  margin:15px 0;
 }
 
-.small-note {
-    margin-top: 15px;
-    color: #9b929e;
-    font-size: 14px;
+.result{
+  background:#f4f9ff;
+  border-radius:22px;
+  padding:15px;
+  margin:15px 0;
+  text-align:right;
 }
+
+.result div{
+  padding:9px 0;
+  font-size:17px;
+}
+
+.total{
+  border-top:2px dashed #c7d7ff;
+  margin-top:8px;
+  padding-top:14px !important;
+  color:#ff6384;
+  font-size:21px !important;
+  font-weight:bold;
+}
+
+.hidden{
+  display:none;
+}
+
+.success{
+  color:#ff6384;
+  font-size:18px;
+  font-weight:bold;
+}
+
 </style>
 </head>
 
+
 <body>
+
+<!-- پس زمینه فانتزی -->
+
+<div class="sky">
+
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+
+  <div class="star s1">⭐</div>
+  <div class="star s2">✨</div>
+  <div class="star s3">⭐</div>
+  <div class="star s4">✨</div>
+
+</div>
+
 
 <div class="container">
 
-    <div class="decor d1">✦</div>
-    <div class="decor d2">♡</div>
-    <div class="decor d3">✧</div>
-    <div class="decor d4">•</div>
 
-    <!-- صفحه اول -->
-    <div id="welcome" class="screen active">
+<!-- صفحه اول -->
 
-        <div class="emoji-big">🌷</div>
+<div class="card" id="page1">
 
-        <h1>آماده‌ای باهم<br>ورزش کنیم؟</h1>
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
 
-        <p class="subtitle">
-            قراره باهم چند حرکت قشنگ و هیجان‌انگیز انجام بدیم! ✨
-        </p>
+  <div class="logo">
+    🎈🌈
+  </div>
 
-        <input
-            id="nameInput"
-            type="text"
-            placeholder="اول اسم قشنگتو وارد کن 🌸"
-            maxlength="25"
-        >
+  <h1>
+    چالش بادکنک
+  </h1>
 
-        <div id="error" class="error">
-            اول اسمت رو برام بنویس کوچولو 🌷
-        </div>
+  <p>
+    آماده‌ای با بادکنکت رکورد بزنی؟ 😍
+  </p>
 
-        <button class="main-btn" onclick="startWorkout()">
-            بزن بریم! 💪🏻
-        </button>
+  <p class="small">
+    مخصوص دانش‌آموزان دوره اول
+  </p>
 
+  <input
+    id="name"
+    type="text"
+    placeholder="اسم قشنگت رو بنویس ✨"
+    maxlength="25"
+  >
+
+  <button onclick="goEquipment()">
+    بزن بریم 🚀
+  </button>
+
+</div>
+
+
+<!-- وسایل -->
+
+<div class="card hidden" id="page2">
+
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
+
+  <div class="emoji">
+    🎈
+  </div>
+
+  <h2>
+    چی لازم داری؟
+  </h2>
+
+  <div class="highlight">
+
+    <p>
+      فقط یک
+      <b>بادکنک 🎈</b>
+      لازم داری!
+    </p>
+
+    <p class="small">
+      یک جای امن و خلوت انتخاب کن.
+    </p>
+
+  </div>
+
+  <p>
+    بادکنکت آماده‌ست؟ 😍
+  </p>
+
+  <button onclick="showRules()">
+    آره! شروع کنیم 🎈
+  </button>
+
+</div>
+
+
+<!-- قوانین -->
+
+<div class="card hidden" id="page3">
+
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
+
+  <div class="emoji">
+    🎯🎈
+  </div>
+
+  <h2>
+    بازی چطوریه؟
+  </h2>
+
+  <div class="highlight">
+
+    <p>
+      بادکنکت رو با دستت به هوا بزن
+      و نذار به زمین بیفته! 🎈
+    </p>
+
+    <p>
+      هر بار که بادکنک رو زدی
+      <b>۱ امتیاز</b> داری ⭐
+    </p>
+
+  </div>
+
+  <p class="small">
+    آماده‌ای؟ بریم رکورد بزنیم! 💪🏻
+  </p>
+
+  <button onclick="startStage(1)">
+    آماده‌ام! بزن بریم 🚀
+  </button>
+
+</div>
+
+
+<!-- بازی -->
+
+<div class="card hidden" id="gamePage">
+
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
+
+  <div class="stage" id="stageTitle"></div>
+
+  <div class="emoji" id="stageEmoji">
+    🎈
+  </div>
+
+  <h2 id="stageName"></h2>
+
+  <p id="stageInstruction"></p>
+
+  <div class="timer" id="timer">
+    20
+  </div>
+
+  <button
+    id="timerButton"
+    onclick="runTimer()"
+  >
+    شروع ⏱️
+  </button>
+
+</div>
+
+
+<!-- ثبت رکورد -->
+
+<div class="card hidden" id="recordPage">
+
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
+
+  <div class="emoji">
+    🎉🎈
+  </div>
+
+  <h2>
+    آفرین!
+  </h2>
+
+  <p id="recordQuestion"></p>
+
+  <input
+    id="recordInput"
+    type="number"
+    min="0"
+    placeholder="چند بار موفق شدی؟"
+  >
+
+  <button onclick="saveRecord()">
+    ثبت رکورد ⭐
+  </button>
+
+</div>
+
+
+<!-- بین مراحل -->
+
+<div class="card hidden" id="nextPage">
+
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
+
+  <div class="emoji">
+    🎈✨
+  </div>
+
+  <h2 id="nextTitle"></h2>
+
+  <p id="nextText"></p>
+
+  <button onclick="nextStage()">
+    بریم! 🚀
+  </button>
+
+</div>
+
+
+<!-- نتیجه -->
+
+<div class="card hidden" id="finalPage">
+
+  <div class="school">
+    🏫 دبستان آفرینش
+  </div>
+
+  <div class="emoji">
+    🏆🎈🌈
+  </div>
+
+  <h2>
+    رکورد نهایی تو!
+  </h2>
+
+  <p>
+    <b id="finalName"></b>
+  </p>
+
+  <div class="result">
+
+    <div>
+      🎈 دست راست:
+      <b id="rightResult"></b>
+      بار
     </div>
 
-
-    <!-- شمارش -->
-    <div id="countdown" class="screen">
-
-        <div class="emoji-big">🏃🏻‍♀️</div>
-
-        <h2>آماده باش!</h2>
-
-        <p class="subtitle">ورزشمون تا چند لحظه دیگه شروع میشه...</p>
-
-        <div id="countNumber" class="countdown-number">۵</div>
-
+    <div>
+      🎈 دست چپ:
+      <b id="leftResult"></b>
+      بار
     </div>
 
-
-    <!-- ورزش -->
-    <div id="exercise" class="screen">
-
-        <div id="partLabel" class="part">قسمت اول</div>
-
-        <div id="exerciseIcon" class="exercise-icon">🦶🏻</div>
-
-        <div id="exerciseName" class="exercise-name">
-            تعادل روی یک پا
-        </div>
-
-        <div id="exerciseDetail" class="exercise-detail">
-            پای راست
-        </div>
-
-        <div class="timer">
-            <span id="timerNumber">۲۰</span>
-        </div>
-
-        <div id="status" class="status">
-            شروع کنیم! 💪🏻
-        </div>
-
-        <div class="progress-box">
-            <div id="progressText" class="progress-text">
-                حرکت ۱ از ۶
-            </div>
-
-            <div class="progress">
-                <div id="progressFill" class="progress-fill"></div>
-            </div>
-        </div>
-
-        <button class="stop-btn" onclick="togglePause()" id="pauseBtn">
-            ⏸ توقف
-        </button>
-
+    <div>
+      🌈 یکی راست، یکی چپ:
+      <b id="bothResult"></b>
+      بار
     </div>
 
-
-    <!-- استراحت -->
-    <div id="break" class="screen">
-
-        <div class="break-icon">🌿</div>
-
-        <h2 id="breakTitle">یه استراحت کوچولو!</h2>
-
-        <p class="subtitle">
-            نفس عمیق بکش و آماده حرکت بعدی شو 🌸
-        </p>
-
-        <div id="breakTime" class="break-time">۵</div>
-
-        <p class="status">تو عالی پیش میری! ✨</p>
-
+    <div class="total">
+      🏆 مجموع:
+      <span id="totalResult"></span>
+      بار
     </div>
 
+  </div>
 
-    <!-- پایان قسمت اول -->
-    <div id="middle" class="screen">
+  <p class="success">
+    🎉 ایول به تو دختر ورزشکار! 🎈
+    <br>
+    خیلی عالی بود! 💕
+  </p>
 
-        <div class="emoji-big">🎉</div>
+  <div class="highlight">
 
-        <h1>آفرین!</h1>
+    <p>
+      📸 حالا از این صفحه
+      <b>اسکرین‌شات بگیر</b>
+      و برای معلم ورزش بفرست. 😍
+    </p>
 
-        <p class="subtitle">
-            قسمت اول رو عالی انجام دادی! 💪🏻
-        </p>
+  </div>
 
-        <div style="font-size:45px;margin:25px 0;">
-            🌸 ⭐ 🌸
-        </div>
+  <button onclick="location.reload()">
+    دوباره امتحان می‌کنم 🔄
+  </button>
 
-        <button class="main-btn" onclick="startSecondPart()">
-            بریم برای قسمت دوم! 🏃🏻‍♀️
-        </button>
+</div>
 
-    </div>
-
-
-    <!-- پایان -->
-    <div id="finish" class="screen">
-
-        <div class="final-icon">🏆</div>
-
-        <h1>
-            خسته نباشی<br>
-            دختر ورزشکار! 🌷
-        </h1>
-
-        <p class="subtitle">
-            <span class="final-name" id="finalName"></span>
-            امروز فوق‌العاده بودی! ✨
-        </p>
-
-        <div style="font-size:38px;margin:25px 0;">
-            ⭐ 🌸 🏅 🌸 ⭐
-        </div>
-
-        <p class="small-note">
-            به خودت افتخار کن 💕
-        </p>
-
-        <button class="main-btn" onclick="location.reload()">
-            دوباره ورزش کنیم؟ 🔄
-        </button>
-
-    </div>
 
 </div>
 
 
 <script>
 
-const exercises = [
+let playerName = "";
 
-    {
-        name: "تعادل روی یک پا",
-        detail: "پای راست",
-        icon: "🦶🏻",
-        time: 20,
-        rest: 5,
-        part: 1
-    },
+let currentStage = 1;
 
-    {
-        name: "تعادل روی یک پا",
-        detail: "پای چپ",
-        icon: "🦶🏻",
-        time: 20,
-        rest: 5,
-        part: 1
-    },
-
-    {
-        name: "پروانه",
-        detail: "با انرژی انجامش بده!",
-        icon: "⭐",
-        time: 15,
-        rest: 20,
-        part: 1
-    },
-
-    {
-        name: "لک‌لک",
-        detail: "پای راست روی زانوی چپ",
-        icon: "🦩",
-        time: 20,
-        rest: 5,
-        part: 2
-    },
-
-    {
-        name: "لک‌لک",
-        detail: "پای چپ روی زانوی راست",
-        icon: "🦩",
-        time: 20,
-        rest: 5,
-        part: 2
-    },
-
-    {
-        name: "طناب",
-        detail: "با انرژی! 🪢",
-        icon: "🪢",
-        time: 15,
-        rest: 0,
-        part: 2
-    }
-
-];
-
-let currentExercise = 0;
-let timer = null;
-let paused = false;
-let currentSeconds = 0;
-let userName = "";
+let records = {
+  right:0,
+  left:0,
+  both:0
+};
 
 
-function showScreen(id) {
+const stages = {
 
-    document.querySelectorAll(".screen").forEach(screen => {
-        screen.classList.remove("active");
-    });
+1:{
+  title:"مرحله اول",
+  name:"دست راست 🖐🏻",
+  instruction:
+  "فقط با دست راستت بادکنک رو به بالا بزن. ۲۰ ثانیه وقت داری! 🎈"
+},
 
-    document.getElementById(id).classList.add("active");
+2:{
+  title:"مرحله دوم",
+  name:"دست چپ 🖐🏻",
+  instruction:
+  "این بار فقط با دست چپت بادکنک رو بالا بزن. ۲۰ ثانیه وقت داری! 🎈"
+},
+
+3:{
+  title:"مرحله سوم",
+  name:"یکی راست، یکی چپ 🔥",
+  instruction:
+  "راست، چپ، راست، چپ... بادکنک رو نذار زمین بیفته! 🎈"
 }
 
+};
 
-function startWorkout() {
 
-    userName = document.getElementById("nameInput").value.trim();
+function hideAll(){
 
-    if (userName === "") {
-        document.getElementById("error").style.display = "block";
-        return;
-    }
-
-    document.getElementById("error").style.display = "none";
-
-    currentExercise = 0;
-
-    showScreen("countdown");
-
-    startCountdown();
+  document
+  .querySelectorAll(".card")
+  .forEach(card =>
+    card.classList.add("hidden")
+  );
 
 }
 
 
-function startCountdown() {
+function goEquipment(){
 
-    let count = 5;
+  const name =
+    document
+    .getElementById("name")
+    .value
+    .trim();
 
-    const number = document.getElementById("countNumber");
+  if(!name){
 
-    number.textContent = toPersian(count);
+    alert("اول اسمت رو بنویس کوچولوی قهرمان! 😍");
 
-    const countdownTimer = setInterval(() => {
+    return;
+  }
 
-        count--;
+  playerName = name;
 
-        if (count <= 0) {
+  hideAll();
 
-            clearInterval(countdownTimer);
-
-            showExercise();
-
-        } else {
-
-            number.textContent = toPersian(count);
-
-            number.style.animation = "none";
-
-            void number.offsetWidth;
-
-            number.style.animation = "pop .8s ease";
-
-        }
-
-    }, 1000);
+  document
+  .getElementById("page2")
+  .classList.remove("hidden");
 
 }
 
 
-function showExercise() {
+function showRules(){
 
-    const ex = exercises[currentExercise];
+  hideAll();
 
-    showScreen("exercise");
-
-    document.getElementById("partLabel").textContent =
-        ex.part === 1 ? "قسمت اول 🌸" : "قسمت دوم ⭐";
-
-    document.getElementById("exerciseIcon").textContent = ex.icon;
-
-    document.getElementById("exerciseName").textContent = ex.name;
-
-    document.getElementById("exerciseDetail").textContent = ex.detail;
-
-    document.getElementById("progressText").textContent =
-        "حرکت " + toPersian(currentExercise + 1) + " از ۶";
-
-    document.getElementById("progressFill").style.width =
-        ((currentExercise + 1) / exercises.length * 100) + "%";
-
-    document.getElementById("status").textContent = "شروع کنیم! 💪🏻";
-
-    document.getElementById("pauseBtn").textContent = "⏸ توقف";
-
-    paused = false;
-
-    currentSeconds = ex.time;
-
-    document.getElementById("timerNumber").textContent =
-        toPersian(currentSeconds);
-
-    startExerciseTimer();
+  document
+  .getElementById("page3")
+  .classList.remove("hidden");
 
 }
 
 
-function startExerciseTimer() {
+function startStage(stage){
 
-    clearInterval(timer);
+  currentStage = stage;
 
-    timer = setInterval(() => {
+  hideAll();
 
-        if (paused) return;
+  const data = stages[stage];
 
-        currentSeconds--;
+  document
+  .getElementById("stageTitle")
+  .textContent = data.title;
 
-        document.getElementById("timerNumber").textContent =
-            toPersian(Math.max(currentSeconds, 0));
+  document
+  .getElementById("stageName")
+  .textContent = data.name;
 
-        if (currentSeconds <= 0) {
+  document
+  .getElementById("stageInstruction")
+  .textContent = data.instruction;
 
-            clearInterval(timer);
+  document
+  .getElementById("timer")
+  .textContent = "20";
 
-            finishExercise();
+  document
+  .getElementById("timerButton")
+  .style.display = "block";
 
-        }
-
-    }, 1000);
-
-}
-
-
-function finishExercise() {
-
-    const ex = exercises[currentExercise];
-
-    if (ex.rest > 0) {
-
-        startBreak(ex.rest);
-
-    } else {
-
-        goToNext();
-
-    }
+  document
+  .getElementById("gamePage")
+  .classList.remove("hidden");
 
 }
 
 
-function startBreak(seconds) {
+function runTimer(){
 
-    showScreen("break");
+  const button =
+    document.getElementById("timerButton");
 
-    let remaining = seconds;
+  button.style.display = "none";
 
-    document.getElementById("breakTime").textContent =
-        toPersian(remaining);
+  let time = 20;
 
-    document.getElementById("breakTitle").textContent =
-        currentExercise === 2
-        ? "آفرین! قسمت اول تموم شد 🌸"
-        : "یه استراحت کوچولو!";
+  const timer =
+    document.getElementById("timer");
 
-    clearInterval(timer);
+  timer.textContent = time;
 
-    timer = setInterval(() => {
+  const interval =
+    setInterval(() => {
 
-        if (paused) return;
+      time--;
 
-        remaining--;
+      timer.textContent = time;
 
-        document.getElementById("breakTime").textContent =
-            toPersian(Math.max(remaining, 0));
+      if(time <= 0){
 
-        if (remaining <= 0) {
+        clearInterval(interval);
 
-            clearInterval(timer);
+        showRecord();
 
-            goToNext();
+      }
 
-        }
-
-    }, 1000);
+    },1000);
 
 }
 
 
-function goToNext() {
+function showRecord(){
 
-    currentExercise++;
+  hideAll();
 
-    if (currentExercise === 3) {
+  let question = "";
 
-        showScreen("middle");
+  if(currentStage === 1){
 
-        return;
+    question =
+    "رکورد دست راستت چندتا شد؟ 🎈";
 
-    }
+  }
 
-    if (currentExercise >= exercises.length) {
+  if(currentStage === 2){
 
-        finishWorkout();
+    question =
+    "رکورد دست چپت چندتا شد؟ 🎈";
 
-        return;
+  }
 
-    }
+  if(currentStage === 3){
 
-    showExercise();
+    question =
+    "رکورد مرحله آخر چندتا شد؟ 🔥";
 
-}
+  }
 
+  document
+  .getElementById("recordQuestion")
+  .textContent = question;
 
-function startSecondPart() {
+  document
+  .getElementById("recordInput")
+  .value = "";
 
-    currentExercise = 3;
-
-    showExercise();
-
-}
-
-
-function finishWorkout() {
-
-    clearInterval(timer);
-
-    document.getElementById("finalName").textContent =
-        userName + "، ";
-
-    showScreen("finish");
+  document
+  .getElementById("recordPage")
+  .classList.remove("hidden");
 
 }
 
 
-function togglePause() {
+function saveRecord(){
 
-    paused = !paused;
+  const value =
+    parseInt(
+      document
+      .getElementById("recordInput")
+      .value
+    );
 
-    const button = document.getElementById("pauseBtn");
+  if(isNaN(value) || value < 0){
 
-    if (paused) {
+    alert("اول رکوردت رو بنویس قهرمان! ⭐");
 
-        button.textContent = "▶ ادامه";
+    return;
+  }
 
-        document.getElementById("status").textContent =
-            "فعلاً استراحت 🌷";
 
-    } else {
+  if(currentStage === 1){
 
-        button.textContent = "⏸ توقف";
+    records.right = value;
 
-        document.getElementById("status").textContent =
-            "بزن بریم! 💪🏻";
+    showNext(
+      "آفرین! 👏🏻",
+      "حالا بریم برای دست چپ 🎈"
+    );
 
-    }
+  }
+
+  else if(currentStage === 2){
+
+    records.left = value;
+
+    showNext(
+      "عالی بود! 🌈",
+      "حالا بریم برای مرحله آخر 🔥"
+    );
+
+  }
+
+  else{
+
+    records.both = value;
+
+    showFinal();
+
+  }
 
 }
 
 
-function toPersian(number) {
+function showNext(title,text){
 
-    const persian = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  hideAll();
 
-    return number
-        .toString()
-        .replace(/\d/g, d => persian[d]);
+  document
+  .getElementById("nextTitle")
+  .textContent = title;
+
+  document
+  .getElementById("nextText")
+  .textContent = text;
+
+  document
+  .getElementById("nextPage")
+  .classList.remove("hidden");
+
+}
+
+
+function nextStage(){
+
+  if(currentStage === 1){
+
+    startStage(2);
+
+  }
+
+  else if(currentStage === 2){
+
+    startStage(3);
+
+  }
+
+}
+
+
+function showFinal(){
+
+  hideAll();
+
+  document
+  .getElementById("finalName")
+  .textContent = playerName;
+
+  document
+  .getElementById("rightResult")
+  .textContent = records.right;
+
+  document
+  .getElementById("leftResult")
+  .textContent = records.left;
+
+  document
+  .getElementById("bothResult")
+  .textContent = records.both;
+
+  const total =
+    records.right +
+    records.left +
+    records.both;
+
+  document
+  .getElementById("totalResult")
+  .textContent = total;
+
+  document
+  .getElementById("finalPage")
+  .classList.remove("hidden");
 
 }
 
